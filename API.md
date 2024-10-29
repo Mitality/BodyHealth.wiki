@@ -37,7 +37,7 @@ dependencies {
 
 - **Add BodyHealth as a dependency with maven or gradle by using the code snippets above**
 
-- **Add BodyHealth either as a dependency or soft-dependency to your plugin.yml:** `depend: [BodyHealth]` `softdepend: [BodyHealth]`
+- **Add BodyHealth either as a dependency or soft-dependency to your plugin.yml:**<br />`depend: [BodyHealth]` `softdepend: [BodyHealth]`
 
 - **Check if BodyHealth is enabled via the PluginManager and interact with the BodyHealthAPI class**
 
@@ -46,4 +46,4 @@ While it's technically possible to interact with each class directly, this isn�
 ## Events
 
 - **[BodyPartHealthChangeEvent](https://github.com/Mitality/BodyHealth/blob/main/src/main/java/bodyhealth/api/events/BodyPartHealthChangeEvent.java) »** Called whenever the health value (PERCENT!) of any [BodyPart](https://github.com/Mitality/BodyHealth/blob/main/src/main/java/bodyhealth/core/BodyPart.java) of any player is changed.
-- **[BodyPartStateChangeEvent](https://github.com/Mitality/BodyHealth/blob/main/src/main/java/bodyhealth/api/events/BodyPartStateChangeEvent.java) »** Called whenever any [BodyPart](https://github.com/Mitality/BodyHealth/blob/main/src/main/java/bodyhealth/core/BodyPart.java) of any player changes its [BodyPartState](https://github.com/Mitality/BodyHealth/blob/main/src/main/java/bodyhealth/core/BodyPartState.java) (may be null when a player joins/leaves or the system is reloaded)
+- **[BodyPartStateChangeEvent](https://github.com/Mitality/BodyHealth/blob/main/src/main/java/bodyhealth/api/events/BodyPartStateChangeEvent.java) »** Called whenever any [BodyPart](https://github.com/Mitality/BodyHealth/blob/main/src/main/java/bodyhealth/core/BodyPart.java) of any player changes its [BodyPartState](https://github.com/Mitality/BodyHealth/blob/main/src/main/java/bodyhealth/core/BodyPartState.java)<br />(may be null when a player joins/leaves or the system is reloaded)
