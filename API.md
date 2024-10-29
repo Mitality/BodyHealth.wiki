@@ -1,3 +1,4 @@
+[![](https://jitpack.io/v/Mitality/BodyHealth.svg)](https://jitpack.io/#Mitality/BodyHealth)
 ## Maven
 ```
 <repositories>
@@ -30,5 +31,3 @@ dependencies {
     implementation 'com.github.Mitality:BodyHealth:1.5.0'
 }
 ```
-
-You can see the latest version here: [![](https://jitpack.io/v/Mitality/BodyHealth.svg)](https://jitpack.io/#Mitality/BodyHealth)
