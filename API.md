@@ -1,4 +1,4 @@
-**Requires at least Java 21**<br />
+**Requires at least Java 21**<br /><br />
 [![](https://jitpack.io/v/Mitality/BodyHealth.svg)](https://jitpack.io/#Mitality/BodyHealth)
 ## Maven
 ```
