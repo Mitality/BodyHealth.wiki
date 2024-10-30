@@ -49,3 +49,5 @@ Finally, for you addon to be loaded by BodyHealth, you must declare an [AddonInf
 )
 public class Main extends BodyHealthAddon { ...
 ```
+
+If all of this was a bit much for you, check out the [demo addon](https://github.com/Mitality/BodyHealthDemoAddon) I made
