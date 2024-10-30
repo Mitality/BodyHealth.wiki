@@ -23,4 +23,13 @@ From within this main class, you may also use the following methods:
 - **getAddonInfo()** to retrieve an annotation which will be explained soon
 - **getAddonManager()** to retrieve BodyHealth's [addon manager](https://github.com/Mitality/BodyHealth/blob/main/src/main/java/bodyhealth/api/addons/AddonDebug.java) if needed
 
-Listeners should be registered/unregistered like this:
+Listeners can be directly registered/unregistered like this:
+- `registerListener(new YourListener())`
+- `unregisterListener(new YourListener())`
+- `unregisterListeners()`
+
+...and new subcommands can be registered directly too:
+- `registerCommand("name", new YourSubCommand())`
+- `unregisterCommand("name")`
+- `unregisterCommands()`
+
