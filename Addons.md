@@ -1,0 +1,26 @@
+## About Addons
+
+Addons are a powerful way to extend the functionality of BodyHealth without relying on third-party plugins. Designed for seamless integration, they allow developers to deeply integrate with BodyHealth to an extend where they can even register additional BodyHealth subcommands and utilize BodyHealth's logging and debugging system.
+
+Addons are located in the `plugins/BodyHealth/addons` directory, where each addon generates its own configuration folder. This setup includes prebuilt methods from the BodyHealth plugin, making it easier to develop and deploy new features. By extending a specialized interface, addons gain access to a variety of integration options and can leverage BodyHealth's API to enhance their capabilities even further.
+
+This addon system was introduced to facilitate the release of new features that may not be suitable for the core BodyHealth experience, allowing users to choose which functionalities they want to include. It also empowers users to publish their own addons, giving them the flexibility to tailor BodyHealth to their specific needs. This approach ensures that you only utilize the resources you require, optimizing server space and CPU usage.
+
+## Writing an addon
+
+Writing an addon can be considered even easier than a standalone Java plugin.
+
+Instead of extending the [JavaPlugin](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/plugin/java/JavaPlugin.html) class, they should extend the prebuilt [BodyHealthAddon](https://github.com/Mitality/BodyHealth/blob/main/src/main/java/bodyhealth/api/addons/BodyHealthAddon.java) class and just override the following methods (if needed):
+- **onAddonPreEnable()** to execute code as soon as the addon is loaded
+- **onAddonEnable()** to execute code when the addon is being enabled
+- **onAddonDisable()** to execute code when the addon is being disabled
+- **onBodyHealthReload()** to execute code whenever BodyHealth is reloaded
+
+From within this main class, you may also use the following methods:
+- **getBodyHealthPlugin()** to get an instance of the BodyHealth plugin
+- **getAddonFileManager()** to get BodyHealth's [file manager for addons](https://github.com/Mitality/BodyHealth/blob/main/src/main/java/bodyhealth/api/addons/AddonFileManager.java)
+- **getAddonDebug()** to access a universal-use [debug and logging class](https://github.com/Mitality/BodyHealth/blob/main/src/main/java/bodyhealth/api/addons/AddonDebug.java)
+- **getAddonInfo()** to retrieve an annotation which will be explained soon
+- **getAddonManager()** to retrieve BodyHealth's [addon manager](https://github.com/Mitality/BodyHealth/blob/main/src/main/java/bodyhealth/api/addons/AddonDebug.java) if needed
+
+Listeners should be registered/unregistered like this:
