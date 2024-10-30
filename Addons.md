@@ -42,10 +42,10 @@ To write a subcommand, you don't want to implement CommandExecutor as usual, but
 Finally, for you addon to be loaded by BodyHealth, you must declare an [AddonInfo](https://github.com/Mitality/BodyHealth/blob/main/src/main/java/bodyhealth/api/addons/AddonInfo.java) annotation right above your Main class decleration:
 ```
 @AddonInfo(
-        name = "The name of your addon",
-        description = "Your addon's description",
-        version = "Its version (e.g. 1.0)",
-        author = "Your name ^^"
+    name = "The name of your addon",
+    description = "Your addon's description",
+    version = "Its version (e.g. 1.0)",
+    author = "Your name ^^"
 )
 public class Main extends BodyHealthAddon { ...
 ```
