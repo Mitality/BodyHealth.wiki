@@ -33,3 +33,4 @@ Listeners can be directly registered/unregistered like this:
 - `unregisterCommand("name")`
 - `unregisterCommands()`
 
+To write a subcommand, you don't want to implement CommandExecutor as usual, but the prebuilt [AddonCommand] interface instead and implement the following 4 methods if not automatically prompted to by your IDE:
