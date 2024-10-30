@@ -33,4 +33,8 @@ Listeners can be directly registered/unregistered like this:
 - `unregisterCommand("name")`
 - `unregisterCommands()`
 
-To write a subcommand, you don't want to implement CommandExecutor as usual, but the prebuilt [AddonCommand] interface instead and implement the following 4 methods if not automatically prompted to by your IDE:
+To write a subcommand, you don't want to implement CommandExecutor as usual, but the prebuilt [AddonCommand](https://github.com/Mitality/BodyHealth/blob/main/src/main/java/bodyhealth/api/addons/AddonCommand.java) interface instead and implement the following 4 methods if not automatically prompted to by your IDE:
+- **boolean execute(CommandSender sender, String[] args) {}** which will be executed when your subcommand is used
+- **List<String> tabComplete(CommandSender sender, String[] args)** to provide TAB completions for your subcommand
+- **String permission()** which should return a permission node that is required for the subcommand to be suggested
+- **boolean playerOnly()** to tell BodyHealth if your command can be used from the console too
