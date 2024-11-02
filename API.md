@@ -29,7 +29,7 @@ dependencyResolutionManagement {
 ```
 ```
 dependencies {
-    implementation 'com.github.Mitality:BodyHealth:1.5.0'
+    implementation 'com.github.Mitality:BodyHealth:VERSION'
 }
 ```
 
