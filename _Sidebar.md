@@ -1,5 +1,5 @@
 ## Navigation
-### <a href="https://www.spigotmc.org/resources/bodyhealth.119966/" target="_blank">Spigot Page</a>
+### [Spigot Page](https://www.spigotmc.org/resources/bodyhealth.119966/)
 ***
 ### [Configuration](https://github.com/Mitality/BodyHealth/blob/main/src/main/resources/config.yml)
 ### [Setup Guide](https://github.com/Mitality/BodyHealth/wiki/Setup)
