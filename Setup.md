@@ -8,6 +8,7 @@
 ## Configuration
 - If you are using a permissions plugin like [LuckPerms](https://luckperms.net/) and you have groups/users with a `*` wildcart (permission shortcut for **all** permissions), you immediately want to deny the permission node `bodyhealth.bypass.*` to all groups/users that have all permissions per default. Players with bypass permissions don't naturally take damage to body parts or regenerate their respective health, so you probably want to do this before further testing anything if this is the case for you.
 <br><br>
+> [!IMPORTANT]
 > For the next steps, navigate to `plugins/BodyHealth` and edit the `config.yml` file there. Most settings are completely optional, but there are a few that you are supposed to adjust to your needs:
 <br>
 
@@ -27,6 +28,7 @@ body-health:
 ```
 <br><br>
 - Now, scroll further down to where it says `effects:`. This section contains a list of all eight body parts and the five state they can be in. Due to this list containing every possible combination of a state and a body part, configuring effects is very easy! You just choose one ore more effects from the sections description (e.g.&nbsp;`PREVENT_JUMP`) and add it/them to the right list. For example, if you wanted players who broke their left leg to be unable to jump, you could add `PREVENT_JUMP` to `effects.LEFT_LEG.BROKEN`.
+> [!TIP]
 > You may want to apply the same effect at multiple states of a body part. For example `BROKEN` in addition to `DAMAGED` to preserve the effect on 0% health
 ```
 # Configure effects per body part and body part state:
@@ -125,6 +127,7 @@ effects:
     BROKEN:
       - PREVENT_WALK # Prevent the player from moving walking at all when right foot reaches 0 HP
 ```
+> [!NOTE]
 > An empty list (`[]`) means no effects are applied.
 
 <br><br>**...and that's the most essential setup done!**
