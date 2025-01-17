@@ -1,5 +1,3 @@
-## Code Quality 
-
 ### To help us keep the code clean and safe, we use a tool called **[CodeFactor](https://github.com/marketplace/codefactor)**.
 
 **CodeFactor checks BodyHealth's code automatically and gives us feedback on how to improve it. It looks for issues like messy code, bad practices, and potential security problems. This helps us ensure that the plugin follows modern standards and works reliably.**
