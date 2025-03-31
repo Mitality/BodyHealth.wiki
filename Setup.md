@@ -27,7 +27,7 @@ body-health:
   FOOT_RIGHT: 5
 ```
 <br><br>
-- Now, scroll further down to where it says `effects:`. This section contains a list of all eight body parts and the five state they can be in. Due to this list containing every possible combination of a state and a body part, configuring effects is very easy! You just choose one ore more effects from the sections description (e.g.&nbsp;`PREVENT_JUMP`) and add it/them to the right list. For example, if you wanted players who broke their left leg to be unable to jump, you could add `PREVENT_JUMP` to `effects.LEFT_LEG.BROKEN`.
+- Now, scroll further down to where it says `effects:`. This section contains a list of all eight body parts and the five states they can be in. Due to this list containing every possible combination of a state and a body part, configuring effects is very easy! You just choose one ore more effects from the sections description (e.g.&nbsp;`PREVENT_JUMP`) and add it/them to the right list. For example, if you wanted players who broke their left leg to be unable to jump, you could add `PREVENT_JUMP` to `effects.LEFT_LEG.BROKEN`.
 > [!TIP]
 > You may want to apply the same effect at multiple states of a body part. For example `BROKEN` in addition to `DAMAGED` to preserve the effect on 0% health
 ```
