@@ -14,6 +14,7 @@
     <groupId>com.github.Mitality</groupId>
     <artifactId>BodyHealth</artifactId>
     <version>VERSION</version>
+    <scope>provided</scope>
 </dependency>
 ```
 
