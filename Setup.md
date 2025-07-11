@@ -35,15 +35,26 @@ body-health:
 #
 #   Effects (<> = required, [] = optional):
 #
-#      POTION_EFFECT / <EFFECT> / [AMPLIFIER]   ...apply a specific potion effect (amplifier defaults to 1 if not specified)
-#      PREVENT_INTERACT / <HAND> / [MESSAGE]    ...prevent the player from interacting with a given hand (HAND / OFF_HAND)
-#      PREVENT_SPRINT / [MESSAGE]               ...prevent the player from sprinting (sets sprint speed to walk speed)
-#      PREVENT_WALK                             ...prevent the player from walking at all (player can still be knocked back)
-#      PREVENT_JUMP                             ...prevent the player from jumping (player can still climb stairs etc.)
-#      COMMAND / cmd args[...]                  ...execute a command (can use %PlayerName% and %PlayerUUID% as placeholders)
-#      COMMAND_UNDO / cmd args[...]             ...execute a command when the condition is no longer met (to undo stuff)
-#      KILL_PLAYER                              ...you guessed it, this kills the player when the condition is met
-#      SEND_MESSAGE / <MESSAGE>                 ...send a message to the player to notify them of their status
+#      Persistent effects (active as long as conditions are met):
+#
+#         POTION_EFFECT / <EFFECT> / [AMPLIFIER]   ...apply a specific potion effect (amplifier defaults to 1 if not specified)
+#         PREVENT_INTERACT / <HAND> / [MESSAGE]    ...prevent the player from interacting with a given hand (HAND / OFF_HAND)
+#         PREVENT_SPRINT / [MESSAGE]               ...prevent the player from sprinting (sets sprint speed to walk speed)
+#         PREVENT_WALK                             ...prevent the player from walking at all (player can still be knocked back)
+#         PREVENT_JUMP                             ...prevent the player from jumping (player can still climb stairs etc.)
+#
+#      One-time effects (activate once when conditions are met):
+#
+#         COMMAND / cmd args[...]                  ...execute a command (can use %PlayerName% and %PlayerUUID% as placeholders)
+#         COMMAND_UNDO / cmd args[...]             ...execute a command when the condition is no longer met (to undo stuff)
+#         SOUND / <ID> / [VOLUME] / [PITCH]        ...play a vanilla or custom sound (namespace optional) to only the player
+#         MESSAGE / <MESSAGE>                      ...send a message to the target player to notify them of their status
+#         KILL_PLAYER                              ...you guessed it, this kills the player when the condition is met
+#
+#      Meta effects (activate one-time effects conditionally):
+#
+#         WHEN_DAMAGED / <EFFECT[...]>             ...triggers effect when the condition is met due to taking damage
+#         WHEN_HEALED / <EFFECT[...]>              ...triggers effect when the condition is met due to regeneration
 #
 #   <MESSAGE> (or [MESSAGE]) can be the following:
 #
@@ -51,9 +62,10 @@ body-health:
 #      title:this is a title; this is a subtitle
 #      this is a normal chat message
 #
-#   All message variants can use colorcodes like &c (=red).
+#   All message variants can use MiniMessage formatting and legacy colorcodes like &c (=red).
+#   You may also use PlaceholderAPI placeholders everywhere in this plugin, including here.
 #
-#   FULL » Health is at maximumx
+#   FULL » Health is at maximum
 #   NEARLYFULL » Health is between 50% and full
 #   INTERMEDIATE » Health is between 25% and 50%
 #   DAMAGED » Health is below 25%
@@ -66,7 +78,7 @@ effects:
     NEARLYFULL: []
     INTERMEDIATE: []
     DAMAGED:
-      - SEND_MESSAGE / TITLE:&4Caution!;&cYou are about to die # Warn players with a title when their health gets below 25%
+      - MESSAGE / TITLE:&4Caution!;&cYou are about to die # Warn players with a title when their health gets below 25%
     BROKEN:
       - KILL_PLAYER # Kill the player when their head reaches 0 HP
   BODY:
@@ -74,10 +86,10 @@ effects:
     NEARLYFULL: []
     INTERMEDIATE: []
     DAMAGED:
-      - SEND_MESSAGE / &cYour body is now below 25% health # Send a normal chat message to the player, informing them of their body health state
+      - MESSAGE / &cYour body is now below 25% health # Send a normal chat message to the player, informing them of their body health state
     BROKEN:
-      - COMMAND / attribute %PlayerName% minecraft:generic.scale base set 2 # Make the player two times as tall when their body reaches 0 HP
-      - COMMAND_UNDO / attribute %PlayerName% minecraft:generic.scale base set 1 # Set the players scale back to normal when their body recovers
+      - COMMAND / attribute %PlayerName% minecraft:scale base set 2 # Make the player two times as tall when their body reaches 0 HP
+      - COMMAND_UNDO / attribute %PlayerName% minecraft:scale base set 1 # Set the players scale back to normal when their body recovers
   ARM_LEFT:
     FULL: []
     NEARLYFULL: []
@@ -91,7 +103,7 @@ effects:
     INTERMEDIATE: []
     DAMAGED: []
     BROKEN:
-      - PREVENT_INTERACT / HAND / actionbar:&cYou arm hurts badly! # Prevent main-hand usage of their right arm is at 0 HP and notify them via their actionbar if they try to use it
+      - PREVENT_INTERACT / HAND / actionbar:&cYou arm hurts badly! # Prevent main-hand usage of their left arm is at 0 HP and notify them via their actionbar if they try to use it
   LEG_LEFT:
     FULL: []
     NEARLYFULL: []
@@ -119,6 +131,7 @@ effects:
     DAMAGED: []
     BROKEN:
       - PREVENT_WALK # Prevent the player from moving walking at all when left foot reaches 0 HP
+      - SOUND / minecraft:entity.bogged.hurt # Mimic the sound of bones breaking
   FOOT_RIGHT:
     FULL: []
     NEARLYFULL: []
@@ -126,6 +139,7 @@ effects:
     DAMAGED: []
     BROKEN:
       - PREVENT_WALK # Prevent the player from moving walking at all when right foot reaches 0 HP
+      - SOUND / minecraft:entity.bogged.hurt # Mimic the sound of bones breaking
 ```
 > [!NOTE]
 > An empty list (`[]`) means no effects are applied.
