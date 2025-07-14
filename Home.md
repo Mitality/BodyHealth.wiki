@@ -23,6 +23,7 @@ To display health per body part in game, BodyHealth uses [BetterHud](https://www
 
 ### Some links:
 - [Spigot Page](https://www.spigotmc.org/resources/bodyhealth.119966/)
+- [Modrinth Page](https://modrinth.com/plugin/bodyhealth)
 - [Configuration](https://github.com/Mitality/BodyHealth/blob/main/src/main/resources/config.yml)
 - [Language](https://github.com/Mitality/BodyHealth/blob/main/src/main/resources/language)
 - [Assets](https://github.com/Mitality/BodyHealth/tree/main/src/main/resources/BetterHudConfig/assets/bodyhealth)
