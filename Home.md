@@ -20,10 +20,3 @@ To display health per body part in game, BodyHealth uses [BetterHud](https://www
  yourself though, if you want to implement your own display.
 
 **If you just see a yellow bossbar with weird rectangle characters above, you need to use "plugins/BetterHud/build" as a resource pack! An icon and mcmeta file for said pack will be automatically generated and added by BodyHealth. If you don't manage to do that, open a [question ticket](https://github.com/Mitality/BodyHealth/issues/new?assignees=&labels=question&projects=&template=question.yml) or say something in [discussions](https://github.com/Mitality/BodyHealth/discussions/categories/general), thak you.**
-
-### Some links:
-- [Spigot Page](https://www.spigotmc.org/resources/bodyhealth.119966/)
-- [Modrinth Page](https://modrinth.com/plugin/bodyhealth)
-- [Configuration](https://github.com/Mitality/BodyHealth/blob/main/src/main/resources/config.yml)
-- [Language](https://github.com/Mitality/BodyHealth/blob/main/src/main/resources/language)
-- [Assets](https://github.com/Mitality/BodyHealth/tree/main/src/main/resources/BetterHudConfig/assets/bodyhealth)
