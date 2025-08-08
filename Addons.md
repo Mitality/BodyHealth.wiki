@@ -165,4 +165,5 @@ registerListener(new UpdateNotifyListener(updateChecker));
 
 ### Examples
 
-If all of this was a bit much for you, check out the [demo addon](https://github.com/Mitality/BodyHealthDemoAddon) I made, or the official [LocationalArmorAddon](https://modrinth.com/plugin/bodyhealthaddon-locationalarmoraddon)
+- [LocationalArmorAddon](https://modrinth.com/plugin/bodyhealthaddon-locationalarmoraddon)
+- [DemoAddon](https://github.com/Mitality/BodyHealthDemoAddon)
