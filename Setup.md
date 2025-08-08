@@ -42,7 +42,85 @@ body-health:
 You can add permission overrides as shown, for example, giving players with the permission `bodyhealth.health.tough` a bit more max health. You can imagine BodyHealth first loading the default max health values and then applying all overrides from top to bottom. So an override doesn't have to contain values for all eight parts (only the permission is mandatory) and overrides can overwrite other overrides above them when a player has the permissions of both.
 
 ### Damage Control (literally)
-w.i.p.
+The next section we will be taking a look at is `body-damage`. It's located right beneath the max health settings and allows you to fine-tune how much damage should be applied under what circumstances. This section is mainly for controlling where damage that doesn't hit you on a specific pert (e.g. drowning damage) is applied, but it also allows you to control how much damage should be applied from any DamageCause:
+```
+# You can fine-tune all kinds of damage per body-part and damage-cause here. Defaults to 100% if not specified otherwise.
+# Even if damage is only applied to specific body parts, the system still checks how much damage to deal with this list.
+# Available types: https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/event/entity/EntityDamageEvent.DamageCause.html
+body-damage:
+
+  # Default damage values
+  HEAD:
+    - DROWN 90%
+    - IN_FIRE 60%
+    - LAVA 60%
+    - MAGIC 70%
+    - ON_FIRE 60%
+    - FALL 0%
+  BODY:
+    - FALLING_BLOCK 0%
+    - FALLING_STALACTITE 0%
+    - FLY_INTO_WALL 0%
+    - IN_FIRE 80%
+    - LAVA 80%
+    - ON_FIRE 80%
+    - FALL 0%
+  ARM_LEFT:
+    - DROWN 0%
+    - FALLING_BLOCK 0%
+    - FALLING_STALACTITE 0%
+    - FLY_INTO_WALL 0%
+    - IN_FIRE 80%
+    - LAVA 80%
+    - MAGIC 70%
+    - ON_FIRE 80%
+    - FALL 0%
+  ARM_RIGHT:
+    - DROWN 0%
+    - FALLING_BLOCK 0%
+    - FALLING_STALACTITE 0%
+    - FLY_INTO_WALL 0%
+    - IN_FIRE 80%
+    - LAVA 80%
+    - MAGIC 70%
+    - ON_FIRE 80%
+    - FALL 0%
+  LEG_LEFT:
+    - DROWN 0%
+    - FALLING_BLOCK 0%
+    - FALLING_STALACTITE 0%
+    - FLY_INTO_WALL 0%
+    - MAGIC 70%
+    - FALL 75%
+  LEG_RIGHT:
+    - DROWN 0%
+    - FALLING_BLOCK 0%
+    - FALLING_STALACTITE 0%
+    - FLY_INTO_WALL 0%
+    - MAGIC 70%
+    - FALL 75%
+  FOOT_LEFT:
+    - DROWN 0%
+    - FALLING_BLOCK 0%
+    - FALLING_STALACTITE 0%
+    - FLY_INTO_WALL 0%
+    - MAGIC 50%
+  FOOT_RIGHT:
+    - DROWN 0%
+    - FALLING_BLOCK 0%
+    - FALLING_STALACTITE 0%
+    - FLY_INTO_WALL 0%
+    - MAGIC 50%
+
+  # Permission overrides
+  overrides:
+    - permission: bodyhealth.damage.helmet
+      HEAD:
+        - FALLING_BLOCK 0%
+        - FALLING_STALACTITE 0%
+        - FLY_INTO_WALL 0%
+```
+As you can see, it already contains values that make sense, so you don't have to change anything. Just note that you can, if you ever feel like something should deal more or less damage. What isn't on the list defaults to 100%. Also note that it uses the same kind of permission overrides as the max health settings.
 
 ### Effect Configuration
 Scroll further down to where it says `effects:`. This section contains a list of all eight body parts and the five states they can be in. Due to this list containing every possible combination of a state and a body part, configuring effects is very easy! You just choose one ore more effects from the sections description (e.g.&nbsp;`PREVENT_JUMP`) and add it/them to the right list. For example, if you wanted players who broke their left leg to be unable to jump, you could add `PREVENT_JUMP` to `effects.LEFT_LEG.BROKEN`. In BodyHealth v3, this section already contains default values that make sense in a survival environment, so you don't have to change anything, but I'm still listing this section here, as it's one of the most important and impactful sections there is and you should know that it exists and how it works.
