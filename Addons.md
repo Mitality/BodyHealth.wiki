@@ -98,8 +98,17 @@ public void onAddonEnable() {
 ```
 
 ## Configuration Files
+Managing configuration files is made fairly simple by the AddonFileManager you can retrieve in your main class with `getAddonFileManager()`.
+
+First, ensure that your configuration file exists in the resources directory of your addon:<br>
+<img width="187" height="163" alt="image" src="https://github.com/user-attachments/assets/6eb5935c-ce61-4a9a-aee7-e986acae5260" />
+
+Then, in your addon's onAddonEnable method, do the following:
+- Save the resource to your addon's dedicated configuration folder with:<br>`getAddonFileManager().saveResource("config.yml", false);`<br>*Saves your config file to `plugins/BodyHealth/addons/AddonName/config.yml`, `false` to not overwrite existing files*
+- Update the config file to make sure it is up to date:<br>`getAddonFileManager().updateYamlFile("config.yml", getAddonFileManager().getFile("config.yml"));`<br>*This adds missing options and comments and removed ones that are no longer present in your internal config*
+- Retrieve the user's configuration and store it somewhere to use when needed:<br>`FileConfiguration config = getAddonFileManager().getYamlConfiguration("config.yml")`
 
 
-
+## Checking for Updates
 
 If all of this was a bit much for you, check out the [demo addon](https://github.com/Mitality/BodyHealthDemoAddon) I made
