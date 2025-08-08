@@ -17,6 +17,8 @@
 # Specify the maximum health for each body part
 # (can use %PlayerMaxHealth% as placeholder)
 body-health:
+
+  # Default health values
   HEAD: "%PlayerMaxHealth% * 0.5"
   BODY: "%PlayerMaxHealth% / 2"
   ARM_LEFT: 10.0
@@ -25,7 +27,20 @@ body-health:
   LEG_RIGHT: 7.5
   FOOT_LEFT: 5
   FOOT_RIGHT: 5
+
+  # Permission overrides
+  overrides:
+    - permission: bodyhealth.health.tough
+      HEAD: "%PlayerMaxHealth% * 0.75"
+      BODY: "%PlayerMaxHealth% * 0.75"
+      ARM_LEFT: 15
+      ARM_RIGHT: 15
+      LEG_LEFT: 10
+      LEG_RIGHT: 10
+      FOOT_LEFT: 7.5
+      FOOT_RIGHT: 7.5
 ```
+You can add permission overrides as shown, for example, giving players with the permission `bodyhealth.health.tough` a bit more max health. You can imagine BodyHealth first loading the default max-health values and then applying all overrides from top to bottom. So an override doesn't have to contain values for all eight parts (only the permission is mandatory) and overrides can overwrite other overrides above them when a player the permissions of both.
 <br><br>
 - Now, scroll further down to where it says `effects:`. This section contains a list of all eight body parts and the five states they can be in. Due to this list containing every possible combination of a state and a body part, configuring effects is very easy! You just choose one ore more effects from the sections description (e.g.&nbsp;`PREVENT_JUMP`) and add it/them to the right list. For example, if you wanted players who broke their left leg to be unable to jump, you could add `PREVENT_JUMP` to `effects.LEFT_LEG.BROKEN`.
 > [!TIP]
