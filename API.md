@@ -48,3 +48,59 @@ While it's technically possible to interact with each class directly, this isn�
 
 - **[BodyPartHealthChangeEvent](https://github.com/Mitality/BodyHealth/blob/main/src/main/java/bodyhealth/api/events/BodyPartHealthChangeEvent.java) »** Called whenever the health value (PERCENT!) of any [BodyPart](https://github.com/Mitality/BodyHealth/blob/main/src/main/java/bodyhealth/core/BodyPart.java) of any player is changed.
 - **[BodyPartStateChangeEvent](https://github.com/Mitality/BodyHealth/blob/main/src/main/java/bodyhealth/api/events/BodyPartStateChangeEvent.java) »** Called whenever any [BodyPart](https://github.com/Mitality/BodyHealth/blob/main/src/main/java/bodyhealth/core/BodyPart.java) of any player changes its [BodyPartState](https://github.com/Mitality/BodyHealth/blob/main/src/main/java/bodyhealth/core/BodyPartState.java)<br />(may be null when a player joins/leaves or the system is reloaded)
+
+## Effects
+
+To register your own custom effects, you first need to make an effect that implements the BodyHealthEffect interface:
+```
+public class MyCustomEffect implements BodyHealthEffect {
+
+    @Override
+    public EffectType getEffectType() {
+        return null;
+    }
+
+    @Override
+    public String getIdentifier() {
+        return "";
+    }
+
+    @Override
+    public String getUsage() {
+        return "";
+    }
+
+    @Override
+    public void onApply(Player player, BodyPart part, String[] args, boolean isRecovery) {
+
+    }
+
+    @Override
+    public void onRemove(Player player, BodyPart part, String[] args, boolean isRecovery) {
+
+    }
+
+}
+```
+- **BodyHealthEffect#getEffectType** should return the [EffectType](https://github.com/Mitality/BodyHealth/blob/main/src/main/java/bodyhealth/effects/EffectType.java) of your effect.
+  - **PERSISTENT** for effects that are active as long as the condition is met (e.g. prevent jumping **as long as** the left leg is at 0% HP)
+  - **ONE_TIME** for effects that execute one time when the condition is met (e.g. `COMMAND`)
+  - **META** for effects that trigger other effects (e.g. `DELAYED / 1s / OTHER_EFFECT[...]`)
+- **BodyHealthEffect#getIdentifier** should return the identifier of your effect (e.g. "MY_CUSTOM_EFFECT")
+- **BodyHealthEffect#getUsage** should return the full usage of your effect with parameters (e.g. "MY_CUSTOM_EFFECT / <time> / <amount>")
+_ _
+- **BodyHealthEffect#onApply/onRemove** is called by BodyHealth whenever the effect is applied/removed, so that's where your main effect logic goes.
+> [!TIP]
+> If you're still unsure how to do stuff, check how BodyHealth's built-in effects do it [here](https://github.com/Mitality/BodyHealth/tree/main/src/main/java/bodyhealth/effects/effect)
+
+Got you're effect set up? Great! Then it's now time to register it with BodyHealth's API:
+```
+/* in your plugin's main class */
+@Override
+public void onEnable() {
+    if (Bukkit.getPluginManager().isPluginEnabled("BodyHealth")) {
+        BodyHealthAPI.registerCustomEffect(new MyCustomEffect());
+    }
+}
+```
+And just like that, your effect is usable in BodyHealth's effect config!
