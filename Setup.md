@@ -4,15 +4,13 @@
 - Download the latest release version of BodyHealth either from [GitHub](https://github.com/Mitality/BodyHealth/releases/latest), [Spigot](https://www.spigotmc.org/resources/bodyhealth.119966/), or [Modrinth](https://modrinth.com/plugin/bodyhealth).
 - If you want to make use of BodyHealth's Betterhud integration to display health per body part via a head up display in game, you also want to download [BetterHud](https://www.spigotmc.org/resources/betterhud.115559/) and [PlaceholderAPI](https://www.spigotmc.org/resources/placeholderapi.6245/) if you haven't already. With just PAPI, you may also build your own display by using placeholders from BodyHealth's [PlaceholderAPI extension](https://github.com/Mitality/BodyHealth/blob/85144987dcf81bc66b3a1527f9fcc1f6a044ccb5/src/main/resources/config.yml#L38).
 - Drop the downloaded `.jar` files into the `plugins` folder of your server and (re)start it.
+- Navigate to `plugins/BodyHealth/` and edit the `config.yml` file there
 
 ## Configuration
-- If you are using a permissions plugin like [LuckPerms](https://luckperms.net/) and you have groups/users with a `*` wildcart (permission shortcut for **all** permissions), you immediately want to deny the permission node `bodyhealth.bypass.*` to all groups/users that have all permissions per default. Players with bypass permissions don't naturally take damage to body parts or regenerate their respective health, so you probably want to do this before further testing anything if this is the case for you.
-<br><br>
-> [!IMPORTANT]
-> For the next steps, navigate to `plugins/BodyHealth` and edit the `config.yml` file there. Most settings are completely optional, but there are a few that you are supposed to adjust to your needs:
-<br>
+> [!CAUTION]
+> If you are using a permissions plugin like [LuckPerms](https://luckperms.net/) and you have groups/users with a `*` wildcart (permission shortcut for **all** permissions), you immediately want to deny the permission node `bodyhealth.bypass.*` to all groups/users that have all permissions per default, as players with bypass permissions don't naturally take damage to body parts or regenerate their respective health!
 
-- First, you want to decide how much health each body part should be able to have. Scroll down to where it says `body-health:` and adjust the given settings to match your imagination. You can even have the health of a body part depend on the players vanilla max health as shown with `HEAD` and `BODY` on default settings.
+First, you want to decide how much health each body part should be able to have. Scroll down to where it says `body-health:` and adjust the given settings to match your imagination. You can even have the health of a body part depend on the players vanilla max health as shown with `HEAD` and `BODY` on default settings.
 ```
 # Specify the maximum health for each body part
 # (can use %PlayerMaxHealth% as placeholder)
@@ -42,7 +40,7 @@ body-health:
 ```
 You can add permission overrides as shown, for example, giving players with the permission `bodyhealth.health.tough` a bit more max health. You can imagine BodyHealth first loading the default max health values and then applying all overrides from top to bottom. So an override doesn't have to contain values for all eight parts (only the permission is mandatory) and overrides can overwrite other overrides above them when a player has the permissions of both.
 <br><br>
-- Now, scroll further down to where it says `effects:`. This section contains a list of all eight body parts and the five states they can be in. Due to this list containing every possible combination of a state and a body part, configuring effects is very easy! You just choose one ore more effects from the sections description (e.g.&nbsp;`PREVENT_JUMP`) and add it/them to the right list. For example, if you wanted players who broke their left leg to be unable to jump, you could add `PREVENT_JUMP` to `effects.LEFT_LEG.BROKEN`.
+Now, scroll further down to where it says `effects:`. This section contains a list of all eight body parts and the five states they can be in. Due to this list containing every possible combination of a state and a body part, configuring effects is very easy! You just choose one ore more effects from the sections description (e.g.&nbsp;`PREVENT_JUMP`) and add it/them to the right list. For example, if you wanted players who broke their left leg to be unable to jump, you could add `PREVENT_JUMP` to `effects.LEFT_LEG.BROKEN`. In BodyHealth v3, this section already contains default values that make sense in a survival environment, so you don't have to change anything, but I'm still listing this section here, as it's one of the most important and impactful sections there is and you should know that it exists and how it works.
 > [!TIP]
 > You may want to apply the same effect at multiple states of a body part. For example `BROKEN` in addition to `DAMAGED` to preserve the effect on 0% health
 ```
