@@ -88,7 +88,6 @@ public class MyCustomEffect implements BodyHealthEffect {
   - **META** for effects that trigger other effects (e.g. `DELAYED / 1s / OTHER_EFFECT[...]`)
 - **BodyHealthEffect#getIdentifier** should return the identifier of your effect (e.g. "MY_CUSTOM_EFFECT")
 - **BodyHealthEffect#getUsage** should return the full usage of your effect with parameters (e.g. "MY_CUSTOM_EFFECT / <time> / <amount>")
-_ _
 - **BodyHealthEffect#onApply/onRemove** is called by BodyHealth whenever the effect is applied/removed, so that's where your main effect logic goes.
 > [!TIP]
 > If you're still unsure how to do stuff, check how BodyHealth's built-in effects do it [here](https://github.com/Mitality/BodyHealth/tree/main/src/main/java/bodyhealth/effects/effect)
