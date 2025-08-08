@@ -42,12 +42,6 @@ Even custom effects can be registered here:
 
 *More guidance on how to make custom effects [here](https://github.com/Mitality/BodyHealth/wiki/API#effects)*
 
-To write a subcommand, you don't want to implement CommandExecutor as usual, but the prebuilt [AddonCommand](https://github.com/Mitality/BodyHealth/blob/main/src/main/java/bodyhealth/api/addons/AddonCommand.java) interface instead and implement the following 4 methods if not automatically prompted to by your IDE:
-- **boolean execute(CommandSender sender, String[] args) {}** which will be executed when your subcommand is used
-- **List<String> tabComplete(CommandSender sender, String[] args)** to provide TAB completions for your subcommand
-- **String permission()** which should return a permission node that is required for the subcommand to be suggested
-- **boolean playerOnly()** to tell BodyHealth if your command can be used from the console too
-
 Finally, for you addon to be loaded by BodyHealth, you must declare an [AddonInfo](https://github.com/Mitality/BodyHealth/blob/main/src/main/java/bodyhealth/api/addons/AddonInfo.java) annotation right above your Main class decleration:
 ```
 @AddonInfo(
@@ -58,5 +52,54 @@ Finally, for you addon to be loaded by BodyHealth, you must declare an [AddonInf
 )
 public class Main extends BodyHealthAddon { ...
 ```
+
+## Custom SubCommands
+To write a subcommand, you don't want to implement CommandExecutor as usual, but the prebuilt [AddonCommand](https://github.com/Mitality/BodyHealth/blob/main/src/main/java/bodyhealth/api/addons/AddonCommand.java) interface instead:
+```
+public class MyCustomSubCommand implements AddonCommand {
+    
+    @Override
+    public boolean execute(CommandSender sender, String[] args) {
+        return false;
+    }
+
+    @Override
+    public List<String> tabComplete(CommandSender sender, String[] args) {
+        return List.of();
+    }
+
+    @Override
+    public String permission() {
+        return "";
+    }
+
+    @Override
+    public boolean playerOnly() {
+        return false;
+    }
+    
+}
+```
+- **boolean execute(CommandSender sender, String[] args) {}** will be executed when your subcommand is used
+- **List<String> tabComplete(CommandSender sender, String[] args)** can provide TAB completions for your subcommand
+- **String permission()** should return a permission node required for the subcommand to be suggested and usable
+- **boolean playerOnly()** tells BodyHealth whether your command can be used from the console too
+
+> [!IMPORTANT]
+> This is a sub command, so **args[0] is the name of the subcommand itself** and real arguments start at args[1]!<br>
+> For a subcommand called "test" (`/bh test hello world`), args[0] would be "test", args[1] "hello" and args[2] "world"
+
+As explained above, you can register your subcommand in your addon's main class like this:
+```
+@Override
+public void onAddonEnable() {
+    registerCommand("test", new MyCustomSubCommand()); // register subcommand ("/bodyhealth test")
+}
+```
+
+## Configuration Files
+
+
+
 
 If all of this was a bit much for you, check out the [demo addon](https://github.com/Mitality/BodyHealthDemoAddon) I made
