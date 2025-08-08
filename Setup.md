@@ -10,6 +10,7 @@
 > [!CAUTION]
 > If you are using a permissions plugin like [LuckPerms](https://luckperms.net/) and you have groups/users with a `*` wildcart (permission shortcut for **all** permissions), you immediately want to deny the permission node `bodyhealth.bypass.*` to all groups/users that have all permissions per default, as players with bypass permissions don't naturally take damage to body parts or regenerate their respective health!
 
+### MaxHealth Values
 First, you want to decide how much health each body part should be able to have. Scroll down to where it says `body-health:` and adjust the given settings to match your imagination. You can even have the health of a body part depend on the players vanilla max health as shown with `HEAD` and `BODY` on default settings.
 ```
 # Specify the maximum health for each body part
@@ -39,8 +40,12 @@ body-health:
       FOOT_RIGHT: 7.5
 ```
 You can add permission overrides as shown, for example, giving players with the permission `bodyhealth.health.tough` a bit more max health. You can imagine BodyHealth first loading the default max health values and then applying all overrides from top to bottom. So an override doesn't have to contain values for all eight parts (only the permission is mandatory) and overrides can overwrite other overrides above them when a player has the permissions of both.
-<br><br>
-Now, scroll further down to where it says `effects:`. This section contains a list of all eight body parts and the five states they can be in. Due to this list containing every possible combination of a state and a body part, configuring effects is very easy! You just choose one ore more effects from the sections description (e.g.&nbsp;`PREVENT_JUMP`) and add it/them to the right list. For example, if you wanted players who broke their left leg to be unable to jump, you could add `PREVENT_JUMP` to `effects.LEFT_LEG.BROKEN`. In BodyHealth v3, this section already contains default values that make sense in a survival environment, so you don't have to change anything, but I'm still listing this section here, as it's one of the most important and impactful sections there is and you should know that it exists and how it works.
+
+### Damage Control (literally)
+w.i.p.
+
+### Effect Configuration
+Scroll further down to where it says `effects:`. This section contains a list of all eight body parts and the five states they can be in. Due to this list containing every possible combination of a state and a body part, configuring effects is very easy! You just choose one ore more effects from the sections description (e.g.&nbsp;`PREVENT_JUMP`) and add it/them to the right list. For example, if you wanted players who broke their left leg to be unable to jump, you could add `PREVENT_JUMP` to `effects.LEFT_LEG.BROKEN`. In BodyHealth v3, this section already contains default values that make sense in a survival environment, so you don't have to change anything, but I'm still listing this section here, as it's one of the most important and impactful sections there is and you should know that it exists and how it works.
 > [!TIP]
 > You may want to apply the same effect at multiple states of a body part. For example `BROKEN` in addition to `DAMAGED` to preserve the effect on 0% health
 ```
@@ -176,8 +181,10 @@ effects:
 > [!NOTE]
 > An empty list (`[]`) means no effects are applied.
 
-<br><br>**...and that's the most essential setup done!**
-- If you chose to use BodyHealth's BetterHud integration and you have installed both dependencies necessary for it to work, you will now find a resource pack at `plugins/BodyHealth/resource_pack.zip`. Without this, players just see a yellow bossbar and weird rectangle characters above it, so make sure to either give it to anyone who plays with you or use a resource pack management plugin to auto-apply it.
+**...and that's the most essential setup done!**
+
+- If you chose to use BodyHealth's BetterHud integration and you have installed both dependencies necessary for it to work, you will now find a resource pack at `plugins/BodyHealth/resource_pack.zip`. Without this, players just see a yellow bossbar and weird rectangle characters above it, so make sure to either give it to anyone who plays with you or use a resource pack management plugin to auto-apply it.<br><br>
+If you wish to ...
 
 Now, you can choose to either enjoy already or take a closer look at the configuration to tweak the heck out of this plugin \:P
 
