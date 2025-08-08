@@ -6,6 +6,9 @@ Addons are located in the `plugins/BodyHealth/addons` directory, where each addo
 
 This addon system was introduced to facilitate the release of new features that may not be suitable for the core BodyHealth experience, allowing users to choose which functionalities they want to include. It also empowers users to publish their own addons, giving them the flexibility to tailor BodyHealth to their specific needs. This approach ensures that you only utilize the resources you require, optimizing server space and CPU usage.
 
+## Official Addons
+- **[LocationalArmorAddon](https://modrinth.com/plugin/bodyhealthaddon-locationalarmoraddon)**
+
 ## Writing an addon
 
 Writing an addon can be considered even easier than a standalone Java plugin.
