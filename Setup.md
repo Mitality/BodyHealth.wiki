@@ -311,9 +311,6 @@ As with the above sections, you also don't have to change anything here if you d
 
 ### ...and that's the most essential setup done!
 
-- If you chose to use BodyHealth's BetterHud integration and you have installed both dependencies necessary for it to work, you will now find a resource pack at `plugins/BodyHealth/resource_pack.zip`. Without this, players just see a yellow bossbar and weird rectangle characters above it, so make sure to either give it to anyone who plays with you or use a resource pack management plugin to auto-apply it.<br><br>
-If you wish to ...
+Now, you can choose to either enjoy already or scroll back up and take a closer look at the configuration to tweak the heck out of this plugin \;)
 
-Now, you can choose to either enjoy already or take a closer look at the configuration to tweak the heck out of this plugin \:P
-
-Hope this helped - if it didn't feel free to open a ticket [here](https://github.com/Mitality/BodyHealth/issues/new?assignees=&labels=question&projects=&template=question.yml) to receive further assistance \:)
+Hope this helped - if it didn't, feel free to ask questions [here](https://github.com/Mitality/BodyHealth/issues/new?assignees=&labels=question&projects=&template=question.yml), or join our [Discord Server](https://discord.gg/3FkNaNDnta) to receive further assistance \:)
