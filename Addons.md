@@ -108,7 +108,9 @@ Then, in your addon's onAddonEnable method, do the following:
 - Update the config file to make sure it is up to date:<br>`getAddonFileManager().updateYamlFile("config.yml", getAddonFileManager().getFile("config.yml"));`<br>*This adds missing options and comments and removed ones that are no longer present in your internal config*
 - Retrieve the user's configuration and store it somewhere to use when needed:<br>`FileConfiguration config = getAddonFileManager().getYamlConfiguration("config.yml")`
 
+And that's it! You can do that with any YAML configuration (e.g. language.yml).
 
 ## Checking for Updates
+When you publish your addon on Modrinth, you can use BodyHealth's built-in UpdateChecker to very easily check for new updates.
 
 If all of this was a bit much for you, check out the [demo addon](https://github.com/Mitality/BodyHealthDemoAddon) I made
