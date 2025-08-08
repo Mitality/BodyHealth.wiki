@@ -36,6 +36,12 @@ Listeners can be directly registered/unregistered like this:
 - `unregisterCommand("name")`
 - `unregisterCommands()`
 
+Even custom effects can be registered here:
+- `registerCustomEffect(new YourCustomEffect())`
+- `unregisterCustomEffect(new YourCustomEffect())`
+
+*More guidance on how to make custom effects [here](https://github.com/Mitality/BodyHealth/wiki/API#effects)*
+
 To write a subcommand, you don't want to implement CommandExecutor as usual, but the prebuilt [AddonCommand](https://github.com/Mitality/BodyHealth/blob/main/src/main/java/bodyhealth/api/addons/AddonCommand.java) interface instead and implement the following 4 methods if not automatically prompted to by your IDE:
 - **boolean execute(CommandSender sender, String[] args) {}** which will be executed when your subcommand is used
 - **List<String> tabComplete(CommandSender sender, String[] args)** to provide TAB completions for your subcommand
