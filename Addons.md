@@ -111,6 +111,58 @@ Then, in your addon's onAddonEnable method, do the following:
 And that's it! You can do that with any YAML configuration (e.g. language.yml).
 
 ## Checking for Updates
-When you publish your addon on Modrinth, you can use BodyHealth's built-in UpdateChecker to very easily check for new updates.
+After publishing your addon on Modrinth, you can use BodyHealth's built-in UpdateChecker to easily check for new updates.
 
-If all of this was a bit much for you, check out the [demo addon](https://github.com/Mitality/BodyHealthDemoAddon) I made
+First, retrieve an UpdateChecker instance for your addon:
+```
+UpdateChecker updateChecker = new UpdateChecker(
+    "MyAwesomeAddon", // The name of your addon
+    "my-awesome-addon", // the Modrinth ID of your addon
+    getAddonInfo().version() // The current version of your addon
+)
+```
+
+Now you can easily check for updates once with `updateChecker.checkNow()` and once every X hours with `updateChecker.checkEveryXHours(hours)`
+> [!TIP]
+> You can use `updateChecker.checkEveryXHours(bodyhealth.config.Config.update_check_interval)` to use the update check interval specified in BodyHealth's config.yml
+
+Finally, to notify admins in-game when an update is available, you can do something like this:
+```
+public class UpdateNotifyListener implements Listener {
+
+    private final UpdateChecker updateChecker;
+
+    public UpdateNotifyListener(UpdateChecker updateChecker) {
+        this.updateChecker = updateChecker;
+    }
+
+    @EventHandler
+    public void onPlayerJoin(PlayerJoinEvent event) {
+        Player player = event.getPlayer();
+
+        if (player.hasPermission("bodyhealth.update-notify") && updateChecker.isUpdateAvailable()) {
+            Component prefix = ColorParser.of(Config.prefix).parsePAPIPlaceholders(player).parseLegacy().build();
+            Component message = Component.text()
+                    .append(prefix)
+                    .append(Component.text("A new version of ", NamedTextColor.GREEN))
+                    .append(Component.text(updateChecker.getResourceName(), NamedTextColor.GOLD))
+                    .append(Component.text(" is available: ", NamedTextColor.GREEN))
+                    .append(Component.text("v" + updateChecker.getLatestVersion(), NamedTextColor.GOLD))
+                    .appendNewline()
+                    .append(Component.text(updateChecker.getUpdateLink(), NamedTextColor.GRAY)
+                            .clickEvent(ClickEvent.openUrl(updateChecker.getUpdateLink()))
+                            .hoverEvent(HoverEvent.showText(Component.text("Click to open this link in your browser", NamedTextColor.GRAY))))
+                    .build();
+            Main.getAdventure().player(player).sendMessage(message);
+        }
+    }
+}
+```
+and register the listener **after you created your UpdateChecker instance** like this:
+```
+registerListener(new UpdateNotifyListener(updateChecker));
+```
+
+### Examples
+
+If all of this was a bit much for you, check out the [demo addon](https://github.com/Mitality/BodyHealthDemoAddon) I made, or the official [LocationalArmorAddon](https://modrinth.com/plugin/bodyhealthaddon-locationalarmoraddon)
