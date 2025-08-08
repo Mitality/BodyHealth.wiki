@@ -92,7 +92,7 @@ public class MyCustomEffect implements BodyHealthEffect {
 > [!TIP]
 > If you're still unsure how to do stuff, check how BodyHealth's built-in effects do it [here](https://github.com/Mitality/BodyHealth/tree/main/src/main/java/bodyhealth/effects/effect)
 
-Got you're effect set up? Great! Then it's now time to register it with BodyHealth's API:
+Got your effect set up? Great! Then it's now time to register it with BodyHealth's API:
 ```
 /* in your plugin's main class */
 @Override
