@@ -98,7 +98,7 @@ Got your effect set up? Great! Then it's now time to register it with BodyHealth
 @Override
 public void onEnable() {
     if (Bukkit.getPluginManager().isPluginEnabled("BodyHealth")) {
-        BodyHealthAPI.registerCustomEffect(new MyCustomEffect());
+        BodyHealthAPI.getInstance().registerCustomEffect(new MyCustomEffect());
     }
 }
 ```
