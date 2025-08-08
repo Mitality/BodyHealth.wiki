@@ -12,7 +12,7 @@
 > For the next steps, navigate to `plugins/BodyHealth` and edit the `config.yml` file there. Most settings are completely optional, but there are a few that you are supposed to adjust to your needs:
 <br>
 
-- First, you want to decide how much health each body part should have. Scroll down to where it says `body-health:` and adjust the given settings to match your imagination. You can even have the health of a body part depend on the players vanilla max health as shown with `HEAD` and `BODY` on default settings.
+- First, you want to decide how much health each body part should be able to have. Scroll down to where it says `body-health:` and adjust the given settings to match your imagination. You can even have the health of a body part depend on the players vanilla max health as shown with `HEAD` and `BODY` on default settings.
 ```
 # Specify the maximum health for each body part
 # (can use %PlayerMaxHealth% as placeholder)
