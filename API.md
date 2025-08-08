@@ -40,7 +40,7 @@ dependencies {
 
 - **Add BodyHealth either as a dependency or soft-dependency to your plugin.yml:**<br />`depend: [BodyHealth]` `softdepend: [BodyHealth]`
 
-- **Check if BodyHealth is enabled via the PluginManager and interact with the BodyHealthAPI class**
+- **Check if BodyHealth is enabled via the PluginManager and interact with the BodyHealthAPI class**<br />`if Bukkit.getPluginManager().isPluginEnabled("BodyHealth") BodyHealthAPI.reloadSystem()`
 
 While it's technically possible to interact with each class directly, this isn’t the intended approach. Instead, you should use the [BodyHealthAPI](https://github.com/Mitality/BodyHealth/blob/main/src/main/java/bodyhealth/api/BodyHealthAPI.java) class, specifically designed for seamless integration with external software. It provides a range of methods to retrieve and adjust health for each body part and player, ensuring smooth interaction with BodyHealth without causing internal conflicts.
 
