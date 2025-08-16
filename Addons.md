@@ -105,7 +105,7 @@ First, ensure that your configuration file exists in the resources directory of 
 
 Then, in your addon's onAddonEnable method, do the following:
 - Save the resource to your addon's dedicated configuration folder with:<br>`getAddonFileManager().saveResource("config.yml", false);`<br>*Saves your config file to `plugins/BodyHealth/addons/AddonName/config.yml`, `false` to not overwrite existing files*
-- Update the config file to make sure it is up to date:<br>`getAddonFileManager().updateYamlFile("config.yml", getAddonFileManager().getFile("config.yml"));`<br>*This adds missing options and comments and removed ones that are no longer present in your internal config*
+- Update the config file to make sure it is up to date:<br>`getAddonFileManager().updateYamlFile("config.yml", getAddonFileManager().getFile("config.yml"));`<br>*This adds missing options and comments and removes ones that are no longer present in your internal config*
 - Retrieve the user's configuration and store it somewhere to use when needed:<br>`FileConfiguration config = getAddonFileManager().getYamlConfiguration("config.yml")`
 
 And that's it! You can do that with any YAML configuration (e.g. language.yml).
