@@ -19,7 +19,7 @@ body-health:
 
   # Default health values
   HEAD: "%PlayerMaxHealth% * 0.5"
-  BODY: "%PlayerMaxHealth% / 2"
+  TORSO: "%PlayerMaxHealth% / 2"
   ARM_LEFT: 10.0
   ARM_RIGHT: 10.0
   LEG_LEFT: 7.5
