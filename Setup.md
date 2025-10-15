@@ -321,6 +321,4 @@ As with the above sections, you also don't have to change anything here if you d
 
 ### ...and that's the most essential setup done!
 
-Now, you can choose to either enjoy already or scroll back up and take a closer look at the configuration to tweak the heck out of this plugin \;)
-
 Hope this helped - if it didn't, feel free to ask questions [here](https://github.com/Mitality/BodyHealth/issues/new?assignees=&labels=question&projects=&template=question.yml), or join our [Discord Server](https://discord.gg/3FkNaNDnta) to receive further assistance \:)
