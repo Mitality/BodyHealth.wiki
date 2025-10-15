@@ -30,6 +30,7 @@ body-health:
   # Permission overrides
   overrides:
     - permission: bodyhealth.health.tough
+      enabled: false
       HEAD: "%PlayerMaxHealth% * 0.75"
       BODY: "%PlayerMaxHealth% * 0.75"
       ARM_LEFT: 15
@@ -51,13 +52,15 @@ body-damage:
 
   # Default damage values
   HEAD:
+    - KILL 0%
     - DROWN 90%
     - IN_FIRE 60%
     - LAVA 60%
     - MAGIC 70%
     - ON_FIRE 60%
     - FALL 0%
-  BODY:
+  TORSO:
+    - KILL 0%
     - FALLING_BLOCK 0%
     - FALLING_STALACTITE 0%
     - FLY_INTO_WALL 0%
@@ -66,6 +69,7 @@ body-damage:
     - ON_FIRE 80%
     - FALL 0%
   ARM_LEFT:
+    - KILL 0%
     - DROWN 0%
     - FALLING_BLOCK 0%
     - FALLING_STALACTITE 0%
@@ -76,6 +80,7 @@ body-damage:
     - ON_FIRE 80%
     - FALL 0%
   ARM_RIGHT:
+    - KILL 0%
     - DROWN 0%
     - FALLING_BLOCK 0%
     - FALLING_STALACTITE 0%
@@ -86,6 +91,7 @@ body-damage:
     - ON_FIRE 80%
     - FALL 0%
   LEG_LEFT:
+    - KILL 0%
     - DROWN 0%
     - FALLING_BLOCK 0%
     - FALLING_STALACTITE 0%
@@ -93,6 +99,7 @@ body-damage:
     - MAGIC 70%
     - FALL 75%
   LEG_RIGHT:
+    - KILL 0%
     - DROWN 0%
     - FALLING_BLOCK 0%
     - FALLING_STALACTITE 0%
@@ -100,12 +107,14 @@ body-damage:
     - MAGIC 70%
     - FALL 75%
   FOOT_LEFT:
+    - KILL 0%
     - DROWN 0%
     - FALLING_BLOCK 0%
     - FALLING_STALACTITE 0%
     - FLY_INTO_WALL 0%
     - MAGIC 50%
   FOOT_RIGHT:
+    - KILL 0%
     - DROWN 0%
     - FALLING_BLOCK 0%
     - FALLING_STALACTITE 0%
@@ -115,6 +124,7 @@ body-damage:
   # Permission overrides
   overrides:
     - permission: bodyhealth.damage.helmet
+      enabled: false
       HEAD:
         - FALLING_BLOCK 0%
         - FALLING_STALACTITE 0%
@@ -181,12 +191,12 @@ effects:
     BROKEN:
       - POTION_EFFECT / NAUSEA / 1
       - KILL_PLAYER
-  BODY:
-    FULL: []
-    NEARLYFULL:
+  TORSO:
+    FULL:
       - WHEN_HEALED / DELAYED / 1s / MESSAGE / actionbar:&aYou feel a little better
-      - DELAYED / 1s / COMMAND / attribute %PlayerName% minecraft:oxygen_bonus base set 1
-      - COMMAND_UNDO / attribute %PlayerName% minecraft:oxygen_bonus base set 0
+      - COMMAND / attribute %PlayerName% minecraft:oxygen_bonus modifier add bodyhealth_configured_effect 1 add_value
+      - COMMAND_UNDO / attribute %PlayerName% minecraft:oxygen_bonus modifier remove minecraft:bodyhealth_configured_effect
+    NEARLYFULL: []
     INTERMEDIATE: []
     DAMAGED:
       - WHEN_DAMAGED / MESSAGE / actionbar:&cYour heart is pounding
