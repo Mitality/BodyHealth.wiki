@@ -32,7 +32,7 @@ body-health:
     - permission: bodyhealth.health.tough
       enabled: false
       HEAD: "%PlayerMaxHealth% * 0.75"
-      BODY: "%PlayerMaxHealth% * 0.75"
+      TORSO: "%PlayerMaxHealth% * 0.75"
       ARM_LEFT: 15
       ARM_RIGHT: 15
       LEG_LEFT: 10
