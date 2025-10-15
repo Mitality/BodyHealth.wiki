@@ -279,43 +279,43 @@ display:
   #      ...and obviously BetterHud -> https://modrinth.com/plugin/betterhud2                      <--
   #
   #   When both plugins are installed, the following options activate:
-    betterhud:
-    # Automatically reload BetterHud with BodyHealth to apply changes
-    auto-reload: true
-    # Automatically configure BetterHud to display BodyHealth's HUD
-    inject-config: true
-    # Show BodyHealth's HUD to all players **IN SURVIVAL/ADVENTURE MODE**
-    as-default: true
-    # Position BodyHealth's HUD on your screen (REQUIRES REGENERATING THE RESOURCE PACK)
-    position:
-      # Chose one of nine possible anchor points (TOP_, MIDDLE_, BOTTOM_ & _LEFT, _CENTER, _RIGHT)
-      anchor-point: BOTTOM_RIGHT
-      # Horizontal shift from the default position (positive moves right, negative moves left)
-      horizontal-offset: 0
-      # Vertical shift from the default position (positive moves down, negative moves up)
-      vertical-offset: 0
-      # Scale of the hud (also automatically and individually scales with your GUI-size)
-      scale: 1.5
-    # Disable parts of BetterHuds default configuration that could get annoying
-    disable:
-      # Disable BetterHud's default entity popup (seems to still be W.I.P.)
-      entity-popup: true
-      # Disable BetterHud's default hud (a moving example hud, not that beautiful)
-      default-hud: true
-      # Disable BetterHud's default compass (compass HUD at the top of your screen)
-      compass: true
-    # Add stuff to BetterHud to make your life easier
-    add:
-      # Add a mcmeta file to BetterHud's output directory
-      mcmeta: true
-      # Add an icon to BetterHud's output directory
-      icon: true
-    # Leave the above add-options set to true when using the zip option below!
-    package:
-      # Zip BetterHud assets to a usable resource pack located at plugins/BodyHealth/output/<name>.zip
-      compress: true
-      # Customize how the file should be named (without the .zip, that will be added automatically)
-      filename: resource_pack
+  betterhud:
+  # Automatically reload BetterHud with BodyHealth to apply changes
+  auto-reload: true
+  # Automatically configure BetterHud to display BodyHealth's HUD
+  inject-config: true
+  # Show BodyHealth's HUD to all players **IN SURVIVAL/ADVENTURE MODE**
+  as-default: true
+  # Position BodyHealth's HUD on your screen (REQUIRES REGENERATING THE RESOURCE PACK)
+  position:
+    # Chose one of nine possible anchor points (TOP_, MIDDLE_, BOTTOM_ & _LEFT, _CENTER, _RIGHT)
+    anchor-point: BOTTOM_RIGHT
+    # Horizontal shift from the default position (positive moves right, negative moves left)
+    horizontal-offset: 0
+    # Vertical shift from the default position (positive moves down, negative moves up)
+    vertical-offset: 0
+    # Scale of the hud (also automatically and individually scales with your GUI-size)
+    scale: 1.5
+  # Disable parts of BetterHuds default configuration that could get annoying
+  disable:
+    # Disable BetterHud's default entity popup (seems to still be W.I.P.)
+    entity-popup: true
+    # Disable BetterHud's default hud (a moving example hud, not that beautiful)
+    default-hud: true
+    # Disable BetterHud's default compass (compass HUD at the top of your screen)
+    compass: true
+  # Add stuff to BetterHud to make your life easier
+  add:
+    # Add a mcmeta file to BetterHud's output directory
+    mcmeta: true
+    # Add an icon to BetterHud's output directory
+    icon: true
+  # Leave the above add-options set to true when using the zip option below!
+  package:
+    # Zip BetterHud assets to a usable resource pack located at plugins/BodyHealth/output/<name>.zip
+    compress: true
+    # Customize how the file should be named (without the .zip, that will be added automatically)
+    filename: resource_pack
 ```
 As with the above sections, you also don't have to change anything here if you don't want to, however, if you are using ItemsAdder or Nexo, read [here](https://github.com/toxicity188/BetterHud/wiki/Merge-with-external-resource#bukkit) to prevent them from interfering and learn how to merge the two packs automatically.
 
