@@ -279,7 +279,7 @@ display:
   #      ...and obviously BetterHud -> https://modrinth.com/plugin/betterhud2                      <--
   #
   #   When both plugins are installed, the following options activate:
-  betterhud:
+    betterhud:
     # Automatically reload BetterHud with BodyHealth to apply changes
     auto-reload: true
     # Automatically configure BetterHud to display BodyHealth's HUD
@@ -294,11 +294,13 @@ display:
       horizontal-offset: 0
       # Vertical shift from the default position (positive moves down, negative moves up)
       vertical-offset: 0
+      # Scale of the hud (also automatically and individually scales with your GUI-size)
+      scale: 1.5
     # Disable parts of BetterHuds default configuration that could get annoying
     disable:
       # Disable BetterHud's default entity popup (seems to still be W.I.P.)
       entity-popup: true
-      # Disable BetterHud's default hud (isn't beautiful, just annoying, trust me)
+      # Disable BetterHud's default hud (a moving example hud, not that beautiful)
       default-hud: true
       # Disable BetterHud's default compass (compass HUD at the top of your screen)
       compass: true
