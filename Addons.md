@@ -14,10 +14,10 @@ This addon system was introduced to facilitate the release of new features that 
 Writing an addon can be considered even easier than a standalone Java plugin.
 
 Instead of extending the [JavaPlugin](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/plugin/java/JavaPlugin.html) class, they should extend the prebuilt [BodyHealthAddon](https://github.com/Mitality/BodyHealth/blob/main/src/main/java/bodyhealth/api/addons/BodyHealthAddon.java) class and just override the following methods (if needed):
-- **onAddonPreEnable()** to execute code as soon as the addon is loaded
+- **onAddonLoad()** to execute code onLoad
 - **onAddonEnable()** to execute code when the addon is being enabled
 - **onAddonDisable()** to execute code when the addon is being disabled
-- **onBodyHealthReload()** to execute code whenever BodyHealth is reloaded
+- **onAddonReload()** to execute code whenever the addon is reloaded
 
 From within this main class, you may also use the following methods:
 - **getBodyHealthPlugin()** to get an instance of the BodyHealth plugin
