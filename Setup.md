@@ -2,7 +2,7 @@
 
 ## Installation
 - Download the latest release version of BodyHealth either from [GitHub](https://github.com/Mitality/BodyHealth/releases/latest), [Spigot](https://www.spigotmc.org/resources/bodyhealth.119966/), or [Modrinth](https://modrinth.com/plugin/bodyhealth).
-- If you want to make use of BodyHealth's Betterhud integration to display health per body part via a head up display in game, you also want to download [BetterHud](https://www.spigotmc.org/resources/betterhud.115559/) and [PlaceholderAPI](https://www.spigotmc.org/resources/placeholderapi.6245/) if you haven't already. With just PAPI, you may also build your own display by using placeholders from BodyHealth's [PlaceholderAPI expansion](https://github.com/Mitality/BodyHealth/blob/3c3ebc99e3bfbd29fe8dcfecc4739f5809fe007f/src/main/resources/config.yml#L42-L51).
+- If you want to make use of BodyHealth's Betterhud integration to display health per body part via a head up display in game, you also want to download [BetterHud](https://www.spigotmc.org/resources/betterhud.115559/) and [PlaceholderAPI](https://www.spigotmc.org/resources/placeholderapi.6245/) if you haven't already. With just PAPI, you may also build your own display by using placeholders from BodyHealth's [PlaceholderAPI expansion](https://github.com/Mitality/BodyHealth/blob/efc730e624f6954175a4be7eba584d867035d870/src/main/resources/config.yml#L46-L56).
 - Drop the downloaded `.jar` files into the `plugins` folder of your server and (re)start it.
 - Navigate to `plugins/BodyHealth/` and edit the `config.yml` file there
 
