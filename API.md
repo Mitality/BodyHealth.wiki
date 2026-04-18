@@ -20,17 +20,14 @@
 
 ## Gradle
 ```
-dependencyResolutionManagement {
-    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
-    repositories {
-	mavenCentral()
-	maven { url 'https://jitpack.io' }
-    }
+repositories {
+    mavenCentral()
+    maven { url 'https://jitpack.io' }
 }
 ```
 ```
 dependencies {
-    implementation 'com.github.Mitality:BodyHealth:VERSION'
+    compileOnly 'com.github.Mitality:BodyHealth:VERSION'
 }
 ```
 
