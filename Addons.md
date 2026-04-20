@@ -9,6 +9,9 @@ This addon system was introduced to facilitate the release of new features that 
 ## Official Addons
 - **[LocationalArmorAddon](https://modrinth.com/plugin/bodyhealthaddon-locationalarmoraddon)**
 
+## Community-maintained addons
+- **[[RealisticBodyHealthAddon](https://github.com/tnhzr/RealisticBodyHealth-Addon)](https://github.com/tnhzr/RealisticBodyHealth-Addon)**
+
 ## Writing an addon
 
 Writing an addon can be considered even easier than a standalone Java plugin.
