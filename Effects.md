@@ -186,7 +186,7 @@ Kills the player when the condition is met. The method used is controlled by the
 Triggers another effect chance based (0.0-1.0). You can group multiple of these together, even across body parts, but only within the same game tick.
 
 **Syntax:** `CHANCE / <CHANCE> / [KEY] / <EFFECT[...]>`
-- `<CHANCE>` ➜ The chance of the given effect being executed. `0` means 0% chance, `1.0` means 100% chance.
+- `<CHANCE>` ➜ The chance of the given effect being executed. `0.0` means 0% chance, `1.0` means 100% chance.
 - `[KEY]` ➜ Group key (string of text) to group multiple chance effects together.
 - `<EFFECT[…]>` ➜ The effect to trigger chance based.
 
