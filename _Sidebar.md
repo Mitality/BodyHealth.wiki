@@ -7,6 +7,7 @@
 ### [Assets](https://github.com/Mitality/BodyHealth/tree/main/src/main/resources/BetterHudConfig/assets/bodyhealth)
 ***
 ### [Setup Guide](https://github.com/Mitality/BodyHealth/wiki/Setup)
+### [Effects](https://github.com/Mitality/BodyHealth/wiki/Effects)
 ***
 ### [Addons](https://github.com/Mitality/BodyHealth/wiki/Addons)
 ### [API](https://github.com/Mitality/BodyHealth/wiki/API)
