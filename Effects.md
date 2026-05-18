@@ -182,6 +182,16 @@ Kills the player when the condition is met. The method used is controlled by the
 > [!NOTE]
 > Meta effects cannot wrap persistent effects — they only work with one-time effects and other meta effects.
 
+### CHANCE
+Triggers another effect chance based (0.0-1.0). You can group multiple of these together, even across body parts, but only within the same game tick.
+
+**Syntax:** `CHANCE / <CHANCE> / [KEY] / <EFFECT[...]>`
+- `<CHANCE>` ➜ The chance of the given effect being executed. `0` means 0% chance, `1.0` means 100% chance.
+- `[KEY]` ➜ Group key (string of text) to group multiple chance effects together.
+- `<EFFECT[…]>` ➜ The effect to trigger chance based.
+
+**Example:** `CHANCE / 0.5 / MESSAGE / actionbar:&aYou feel good!` …sends the message with a 50% chance
+
 ### REPEATING
 Repeatedly triggers another effect at a set interval for as long as the condition is met. The effect stops automatically when the condition is no longer met.
 
