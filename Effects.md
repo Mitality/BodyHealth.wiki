@@ -109,9 +109,6 @@ The position argument accepts coordinates in three space- or comma-separated val
 > [!NOTE]
 > When the given y-coordinate is an absolute or relative position, the result is computed relative to the player's feet location. When it is a local offset (`^`), the player's eye location is used as a starting point.
 
-> [!WARNING]
-> Local (`^`) and relative (`~`) or absolute coordinates cannot always be mixed freely. Local coordinates define a rotated axis system, so mixing them with absolute or relative values in the same position argument may produce unexpected results.
-
 #### Particle data
 Some particles require an extra `[DATA]` argument. Values within the data argument are separated by spaces, commas, or both:
 
