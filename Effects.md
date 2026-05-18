@@ -188,7 +188,7 @@ Triggers another effect chance based (0.0-1.0). You can group multiple of these 
 **Syntax:** `CHANCE / <CHANCE> / [KEY] / <EFFECT[...]>`
 - `<CHANCE>` ➜ The chance of the given effect being executed. `0.0` means 0% chance, `1.0` means 100% chance.
 - `[KEY]` ➜ Group key (string of text) to group multiple chance effects together.
-- `<EFFECT[…]>` ➜ The effect to trigger chance based.
+- `<EFFECT[…]>` ➜ The effect to be triggered chance based.
 
 **Example:** `CHANCE / 0.5 / MESSAGE / actionbar:&aYou feel good!` …sends the message with a 50% chance
 
