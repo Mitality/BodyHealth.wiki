@@ -120,6 +120,8 @@ Some particles require an extra `[DATA]` argument. Values within the data argume
 | `BLOCK_CRACK` / `BLOCK_DUST` / `FALLING_DUST` etc. | `block_type` (e.g. `stone`) | `stone` |
 | `SCULK_CHARGE` | `roll` (float) | `0.5` |
 | `SHRIEK` | `delay` (integer) | `10` |
+| `EFFECT / INSTANT_EFFECT etc.` | `R G B POWER (R/G/B: 0–255, POWER: float)` | `0 0 255 1.0` |
+| `TRAIL` | `R G B DURATION (R/G/B: 0–255, DURATION: ticks)` or<br>`TX TY TZ R G B DURATION (target supports ~ and ^ notation)` | `^ ^ ^5 0 0 255 20` |
 
 **Example:** `PARTICLE / DUST / ~ ~2.25 ~ / 5 / 0.3 0.3 0.3 / 0 / false / false / 255 0 0 1.0` …spawns 5 red dust particles above the player
 
