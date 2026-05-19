@@ -125,6 +125,20 @@ Some particles require an extra `[DATA]` argument. Values within the data argume
 
 **Example:** `PARTICLE / DUST / ~ ~2.25 ~ / 5 / 0.3 0.3 0.3 / 0 / false / false / 255 0 0 1.0` …spawns 5 red dust particles above the player
 
+### BODYHEALTH
+Modify body health values for a given player, the affected player, or all online players.
+
+**Syntax:** `BODYHEALTH / <ADD/SET> / [PLAYER/ALL] / [PART] / <VALUE>`
+- `<ADD/SET>` ➜ `SET` to directly set body health, `ADD` for relative changes.
+- `[PLAYER/ALL]` ➜ The player to modify body health for, or `ALL` for all online players. Defaults to the affected player.
+- `[PART]` ➜ The body part to modify health for. Defaults to the affected body part.
+- `<VALUE>` ➜ The value to set/add – append a '%' symbol to set/add percentage-based.
+
+> [!CAUTION]
+> Recursive execution may cause your dedicated server to become emotionally dedicated.
+
+**Example:** `BODYHEALTH / SET / HEAD / 100%` 
+
 ### COMMAND
 Executes a command as the console when the condition is met.
 
