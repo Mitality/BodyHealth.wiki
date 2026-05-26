@@ -139,30 +139,38 @@ Right beneath the damage control section is a section for effects. This section 
 ```
 # Configure effects per body part and body part state:
 #
+#   All effects are explained in more detail here:
+#   https://github.com/Mitality/BodyHealth/wiki/effects
+#
 #   Effects (<> = required, [] = optional):
 #
 #      Persistent effects (active as long as conditions are met):
 #
-#         POTION_EFFECT / <EFFECT> / [AMPLIFIER]   ...apply a specific potion effect (amplifier defaults to 1 if not specified)
-#         PREVENT_INTERACT / <HAND> / [MESSAGE]    ...prevent the player from interacting with a given hand (HAND / OFF_HAND)
-#         PREVENT_SPRINT / [MESSAGE]               ...prevent the player from sprinting (sets sprint speed to walk speed)
-#         PREVENT_WALK                             ...prevent the player from walking at all (player can still be knocked back)
-#         PREVENT_JUMP                             ...prevent the player from jumping (player can still climb stairs etc.)
+#         ATTRIBUTE_MODIFIER / <ATTRIBUTE> / <VALUE> / [OPERATION] / [KEY] ··· apply an attribute modifier (OPERATION defaults to add_value if not specified)
+#         POTION_EFFECT / <EFFECT> / [AMPLIFIER] ····························· apply a specific potion effect (amplifier defaults to 1 if not specified)
+#         PREVENT_INTERACT / <HAND> / [MESSAGE] ······························ prevent the player from interacting with a given hand (HAND / OFF_HAND)
+#         PREVENT_HOLD / <HAND> / [MESSAGE] ·································· prevent the player from holding items in a given hand (HAND / OFF_HAND)
+#         PREVENT_SPRINT / [MESSAGE] ········································· prevent the player from sprinting (sets sprint speed to walk speed)
+#         PREVENT_WALK ······················································· prevent the player from walking at all (player can still be knocked back)
+#         PREVENT_JUMP ······················································· prevent the player from jumping (player can still climb stairs etc.)
 #
 #      One-time effects (activate once when conditions are met):
 #
-#         COMMAND / cmd args[...]                  ...execute a command (can use %PlayerName%, %PlayerUUID% and %BodyPart%)
-#         COMMAND_UNDO / cmd args[...]             ...execute a command when the condition is no longer met (to undo stuff)
-#         SOUND / <ID> / [VOLUME] / [PITCH]        ...play a vanilla or custom sound (namespace optional) to only the player
-#         MESSAGE / <MESSAGE>                      ...send a message to the target player to notify them of their status
-#         KILL_PLAYER                              ...you guessed it, this kills the player when the condition is met
+#         PARTICLE / <PARTICLE> / [POS] / [COUNT] / [OFFSET] / [SPEED] / [FORCE] / [GLOBAL] / [DATA] ··· refer to wiki for this
+#         BODYHEALTH / <ADD/SET> / [PLAYER/ALL] / [PART] / <VALUE> ··· modify body health values (percentage-based when value ends on '%')
+#         COMMAND / cmd args[…] ······································ execute a command (can use %PlayerName%, %PlayerUUID% and %BodyPart%)
+#         COMMAND_UNDO / cmd args[…] ································· execute a command when the condition is no longer met (to undo stuff)
+#         SOUND / <ID> / [VOLUME] / [PITCH] / [GLOBAL] ··············· play a vanilla or custom sound to only the player or all nearby players
+#         MESSAGE / <MESSAGE> ········································ send a message to the target player to notify them of their status
+#         KILL_PLAYER ················································ you guessed it, this kills the player when the condition is met
 #
 #      Meta effects (logic-based triggers for non-persistent effects):
 #
-#         REPEATING / <delay> / <interval> / <EFFECT[...]>   ...repeats effect at the specified interval (e.g. 5s for 5 seconds)
-#         DELAYED / <delay> / <EFFECT[...]>               ...executes effect after the specified delay (e.g. 10t for 10 ticks)
-#         WHEN_DAMAGED / <EFFECT[...]>                 ...triggers effect when the condition is met due to taking damage
-#         WHEN_HEALED / <EFFECT[...]>               ...triggers effect when the condition is met due to regeneration
+#         CHANCE / <CHANCE> / [KEY] / <EFFECT[…]> ·········· executes effects chance (0.0-1.0) based, optionally grouped by key
+#         REPEATING / <DELAY> / <INTERVAL> / <EFFECT[…]> ··· repeats effect at the specified interval (e.g. 5s for 5 seconds)
+#         DELAYED / <DELAY> / <EFFECT[…]> ·················· executes effect after the specified delay (e.g. 10t for 10 ticks)
+#         WHEN_DAMAGED / <EFFECT[…]> ······················· triggers effect when the condition is met due to taking damage
+#         WHEN_HEALED / <EFFECT[…]> ························ triggers effect when the condition is met due to regeneration
 #
 #   <MESSAGE> (or [MESSAGE]) can be the following:
 #
@@ -187,10 +195,12 @@ effects:
     INTERMEDIATE: []
     DAMAGED:
       - WHEN_DAMAGED / MESSAGE / actionbar:&cYour head is pounding
+      - REPEATING / 10t / 10t / SOUND / entity.warden.heartbeat / 1 / 0.75
       - POTION_EFFECT / NAUSEA / 1
     BROKEN:
+      - POTION_EFFECT / BLINDNESS / 1
+      - REPEATING / 10t / 10t / SOUND / entity.warden.heartbeat / 1 / 0.75
       - POTION_EFFECT / NAUSEA / 1
-      - KILL_PLAYER
   TORSO:
     FULL:
       - WHEN_HEALED / DELAYED / 1s / MESSAGE / actionbar:&aYou feel a little better
@@ -202,34 +212,45 @@ effects:
       - WHEN_DAMAGED / MESSAGE / actionbar:&cYour heart is pounding
       - REPEATING / 10t / 10t / SOUND / entity.warden.heartbeat / 1 / 0.75
     BROKEN:
-      - KILL_PLAYER
+      - REPEATING / 10t / 10t / SOUND / entity.warden.heartbeat / 1 / 0.75
+      - POTION_EFFECT / NAUSEA / 1
   ARM_LEFT:
     FULL: []
     NEARLYFULL: []
     INTERMEDIATE: []
     DAMAGED:
       - WHEN_DAMAGED / MESSAGE / actionbar:&cYou arm hurts
+      - ATTRIBUTE_MODIFIER / ENTITY_INTERACTION_RANGE / -0.75 / add_value / damaged_arm
+      - ATTRIBUTE_MODIFIER / BLOCK_INTERACTION_RANGE / -0.75 / add_value / damaged_arm
       - POTION_EFFECT / WEAKNESS / 1
     BROKEN:
       - PREVENT_INTERACT / OFF_HAND / actionbar:&cYou arm hurts badly
+      - ATTRIBUTE_MODIFIER / ENTITY_INTERACTION_RANGE / -1.5 / add_value / damaged_arm
+      - ATTRIBUTE_MODIFIER / BLOCK_INTERACTION_RANGE / -1.5 / add_value / damaged_arm
       - POTION_EFFECT / WEAKNESS / 2
+      - REPEATING / 6t / 6t / PARTICLE / DUST / ^-0.45 ~0.85 ^ / 4 / 0.08 0.12 0.08 / 0 / false / true / 220 20 60 0.85
   ARM_RIGHT:
     FULL: []
     NEARLYFULL: []
     INTERMEDIATE: []
     DAMAGED:
       - WHEN_DAMAGED / MESSAGE / actionbar:&cYou arm hurts
+      - ATTRIBUTE_MODIFIER / ENTITY_INTERACTION_RANGE / -0.75 / add_value / damaged_arm
+      - ATTRIBUTE_MODIFIER / BLOCK_INTERACTION_RANGE / -0.75 / add_value / damaged_arm
       - POTION_EFFECT / WEAKNESS / 1
     BROKEN:
       - PREVENT_INTERACT / HAND / actionbar:&cYou arm hurts badly
+      - ATTRIBUTE_MODIFIER / ENTITY_INTERACTION_RANGE / -1.5 / add_value / damaged_arm
+      - ATTRIBUTE_MODIFIER / BLOCK_INTERACTION_RANGE / -1.5 / add_value / damaged_arm
       - POTION_EFFECT / WEAKNESS / 2
+      - REPEATING / 6t / 6t / PARTICLE / DUST / ^0.45 ~0.85 ^ / 4 / 0.08 0.12 0.08 / 0 / false / true / 220 20 60 0.85
   LEG_LEFT:
     FULL: []
     NEARLYFULL: []
     INTERMEDIATE: []
     DAMAGED:
+      - ATTRIBUTE_MODIFIER / JUMP_STRENGTH / -0.2 / add_multiplied_total / damaged_leg
       - PREVENT_SPRINT
-      - PREVENT_JUMP
     BROKEN:
       - POTION_EFFECT / SLOWNESS / 3
       - PREVENT_JUMP
@@ -238,8 +259,8 @@ effects:
     NEARLYFULL: []
     INTERMEDIATE: []
     DAMAGED:
+      - ATTRIBUTE_MODIFIER / JUMP_STRENGTH / -0.2 / add_multiplied_total / damaged_leg
       - PREVENT_SPRINT
-      - PREVENT_JUMP
     BROKEN:
       - POTION_EFFECT / SLOWNESS / 3
       - PREVENT_JUMP
